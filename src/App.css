@@ -1,100 +1,173 @@
 
 /* ========================================
-   IVOD MWAMBA — PREMIUM FOOTER
+   IVOD MWAMBA — PREMIUM CORPORATE FOOTER
 ======================================== */
 
 .site-footer {
   position: relative;
-  padding: 72px 0 28px;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 80px 0 28px;
   border-top: 1px solid var(--border-color);
   background:
     radial-gradient(
       circle at 85% 100%,
-      rgba(32, 197, 200, 0.07),
+      rgba(32, 197, 200, 0.09),
       transparent 35%
+    ),
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(32, 197, 200, 0.05),
+      transparent 30%
     ),
     var(--color-navy);
 }
 
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  width: 84%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(32, 197, 200, 0.45),
+    transparent
+  );
+  pointer-events: none;
+}
+
 .footer-main {
+  position: relative;
   display: grid;
   grid-template-columns: 1.2fr 0.8fr 1fr;
   gap: 64px;
-  padding-bottom: 56px;
+  padding-bottom: 60px;
+}
+
+/* BRAND */
+
+.footer-brand {
+  max-width: 380px;
 }
 
 .footer-logo {
   display: inline-block;
   margin-bottom: 20px;
   font-family: var(--font-heading);
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: -0.06em;
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  color: var(--color-white);
+  transition: color 0.25s ease;
 }
 
 .footer-logo span {
   color: var(--color-cyan);
 }
 
+.footer-logo:hover {
+  color: var(--color-cyan);
+}
+
 .footer-tagline {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   color: var(--color-white);
   font-family: var(--font-code);
   font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  line-height: 1.8;
 }
 
 .footer-description {
-  max-width: 300px;
+  max-width: 310px;
+  color: var(--color-silver);
   font-size: 0.9rem;
+  line-height: 1.9;
 }
+
+/* NAVIGATION */
 
 .footer-navigation h3,
 .footer-social h3 {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   color: var(--color-white);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .footer-navigation nav {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 15px;
 }
 
 .footer-navigation nav a {
-  display: flex;
+  display: inline-flex;
   width: fit-content;
   align-items: center;
   gap: 10px;
   color: var(--color-silver);
-  font-size: 0.9rem;
-  transition: color 0.25s ease, transform 0.25s ease;
+  font-size: 0.88rem;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .footer-navigation nav a:hover {
   color: var(--color-cyan);
-  transform: translateX(4px);
+  transform: translateX(5px);
 }
 
+/* SOCIAL */
+
 .footer-social p {
+  max-width: 300px;
+  color: var(--color-silver);
   font-size: 0.9rem;
+  line-height: 1.8;
 }
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 12px 17px;
+  border: 1px solid rgba(32, 197, 200, 0.3);
+  color: var(--color-white);
+  font-size: 0.85rem;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.footer-social a:hover {
+  border-color: var(--color-cyan);
+  background: rgba(32, 197, 200, 0.08);
+  color: var(--color-cyan);
+}
+
+/* BOTTOM BAR */
 
 .footer-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding-top: 24px;
+  padding-top: 26px;
   border-top: 1px solid var(--border-color);
 }
 
 .footer-bottom p {
+  color: var(--color-silver);
   font-size: 0.8rem;
+  line-height: 1.7;
 }
 
 .footer-back-top {
@@ -103,45 +176,77 @@
   gap: 10px;
   color: var(--color-silver);
   font-size: 0.85rem;
-  transition: color 0.25s ease;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .footer-back-top:hover {
   color: var(--color-cyan);
+  transform: translateY(-3px);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.site-footer a:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 5px;
+  border-radius: 3px;
 }
 
 /* TABLET */
 
-@media (max-width: 768px) {
-  .site-footer {
-    padding-top: 56px;
-  }
-
+@media (max-width: 900px) {
   .footer-main {
     grid-template-columns: 1fr 1fr;
-    gap: 40px 28px;
+    gap: 42px 30px;
   }
 
   .footer-brand {
     grid-column: 1 / -1;
-  }
-
-  .footer-bottom {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 16px;
   }
 }
 
 /* MOBILE */
 
 @media (max-width: 480px) {
+  .site-footer {
+    padding-top: 48px;
+  }
+
   .footer-main {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 36px;
+    padding-bottom: 42px;
   }
 
   .footer-brand {
     grid-column: auto;
+  }
+
+  .footer-logo {
+    font-size: 1.8rem;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+}
+
+/* ACCESSIBILITY: REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-logo,
+  .footer-navigation nav a,
+  .footer-social a,
+  .footer-back-top {
+    transition: none;
+  }
+
+  .footer-navigation nav a:hover,
+  .footer-back-top:hover {
+    transform: none;
   }
 }

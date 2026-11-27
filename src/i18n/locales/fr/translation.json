@@ -1,37 +1,42 @@
-
 {
   "navigation": {
     "home": "Accueil",
     "about": "À propos",
-    "expertise": "Expertise",
+    "expertise": "Compétences",
     "projects": "Projets",
+    "experience": "Expérience",
+    "more": "Plus",
+    "education": "Formation et certifications",
+    "achievements": "Réalisations",
+    "vision": "Vision et ambitions",
+    "resume": "CV",
     "contact": "Contact",
-    "talk": "Parlons-en"
+    "talk": "Me contacter"
   },
   "hero": {
     "welcome": "Bienvenue dans mon espace numérique",
-    "role": "Ingénieur logiciel junior",
-    "specialties": "Développeur front-end · Designer UI/UX inclusif",
-    "description": "Je construis des expériences numériques grâce à la technologie, à l’ingénierie, au design réfléchi et à l’innovation inclusive.",
-    "tagline": "Idées d’ingénierie. Concevoir l’avenir.",
+    "role": "Développeur logiciel en devenir",
+    "specialties": "Développement web · Innovation numérique · Technologies inclusives",
+    "description": "Je conçois des expériences numériques grâce à la technologie, au design réfléchi et à l'innovation inclusive.",
+    "tagline": "Construire des solutions numériques. Créer de l'impact. Façonner l'avenir.",
     "projectsButton": "Explorer mes projets",
     "contactButton": "Me contacter"
   },
   "about": {
     "label": "01 / À propos",
     "title": "Construire avec un objectif.",
-    "description": "Mon parcours professionnel se concentre sur le développement logiciel, l’ingénierie front-end et les expériences numériques inclusives. Je développe également des idées à travers Ivod Tech Corporation (ITC)."
+    "description": "Mon parcours professionnel s'oriente vers le développement logiciel, les technologies front-end et les expériences numériques inclusives. Je développe également des idées à travers Ivod Tech Corporation (ITC)."
   },
   "expertise": {
-    "label": "02 / Expertise",
-    "title": "Domaines d’intervention.",
+    "label": "02 / Compétences",
+    "title": "Domaines d'intérêt.",
     "software": {
       "title": "Développement logiciel",
       "description": "Créer des applications logicielles modernes."
     },
     "frontend": {
       "title": "Développement front-end",
-      "description": "Créer des interfaces web réactives."
+      "description": "Créer des interfaces web adaptatives."
     },
     "design": {
       "title": "Design UI/UX inclusif",
@@ -40,8 +45,8 @@
   },
   "projects": {
     "label": "03 / Projets",
-    "title": "Des idées en réalité.",
-    "featured": "PROJET VEDETTE · ITC",
+    "title": "Transformer les idées en réalité.",
+    "featured": "PROJET À LA UNE · ITC",
     "transcripto": {
       "title": "Transcripto by ITC",
       "description": "Une plateforme de communication inclusive qui valorise la parole grâce à la transcription et aux outils de communication multilingue.",
@@ -51,7 +56,7 @@
   "contact": {
     "label": "04 / Contact",
     "title": "Construisons quelque chose de significatif.",
-    "description": "Ouvert aux relations professionnelles, aux collaborations et aux opportunités dans le développement logiciel et les technologies inclusives."
+    "description": "Pour les échanges professionnels, le réseautage et les possibilités de collaboration dans le développement logiciel et les technologies inclusives."
   },
   "footer": {
     "rights": "Tous droits réservés."

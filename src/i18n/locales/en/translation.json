@@ -1,26 +1,31 @@
-
 {
   "navigation": {
     "home": "Home",
     "about": "About",
     "expertise": "Expertise",
     "projects": "Projects",
+    "experience": "Experience",
+    "more": "More",
+    "education": "Education & Certifications",
+    "achievements": "Achievements",
+    "vision": "Vision & Ambitions",
+    "resume": "Resume / CV",
     "contact": "Contact",
     "talk": "Let's talk"
   },
   "hero": {
     "welcome": "Welcome to my digital space",
-    "role": "Junior Software Engineer",
-    "specialties": "Front-End Developer · Inclusive UI/UX Designer",
-    "description": "I build digital experiences through technology, engineering, thoughtful design and inclusive innovation.",
-    "tagline": "Engineering ideas. Designing the future.",
+    "role": "Aspiring Software Developer",
+    "specialties": "Web Development · Digital Innovation · Inclusive Technology",
+    "description": "I build digital experiences through technology, thoughtful design and inclusive innovation.",
+    "tagline": "Building Digital Solutions. Creating Impact. Shaping the Future.",
     "projectsButton": "Explore my projects",
     "contactButton": "Contact me"
   },
   "about": {
     "label": "01 / About",
     "title": "Building with purpose.",
-    "description": "My professional journey focuses on software development, front-end engineering and inclusive digital experiences. I also develop ideas through Ivod Tech Corporation (ITC)."
+    "description": "My professional journey focuses on software development, front-end technologies and inclusive digital experiences. I also develop ideas through Ivod Tech Corporation (ITC)."
   },
   "expertise": {
     "label": "02 / Expertise",
@@ -51,7 +56,7 @@
   "contact": {
     "label": "04 / Contact",
     "title": "Let's build something meaningful.",
-    "description": "Open to professional connections, collaborations and opportunities in software development and inclusive technologies."
+    "description": "For professional enquiries, networking and potential collaborations in software development and inclusive technologies."
   },
   "footer": {
     "rights": "All rights reserved."

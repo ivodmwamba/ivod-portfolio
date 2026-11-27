@@ -1,64 +1,101 @@
 
-import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { Icon } from './Icon'
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Icon } from "./Icon";
 
 const navigation = [
-  { label: 'home', href: '#home', icon: 'home' },
-  { label: 'about', href: '#about', icon: 'about' },
-  { label: 'expertise', href: '#expertise', icon: 'expertise' },
-  { label: 'projects', href: '#projects', icon: 'projects' },
-  { label: 'contact', href: '#contact', icon: 'contact' },
-] as const
+  { label: "home", href: "#home" },
+  { label: "about", href: "#about" },
+  { label: "expertise", href: "#expertise" },
+  { label: "projects", href: "#projects" },
+  { label: "experience", href: "#experience" },
+  { label: "technologies", href: "#technologies" },
+  { label: "contact", href: "#contact" },
+] as const;
 
 function Header() {
-  const { t, i18n } = useTranslation()
-  const [menuOpen, setMenuOpen] = useState(false)
-  const isFrench = i18n.language.startsWith('fr')
+  const { t, i18n } = useTranslation();
 
-  const changeLanguage = (language: 'fr' | 'en') => {
-    void i18n.changeLanguage(language)
-    setMenuOpen(false)
-  }
+  const [menuOpen, setMenuOpen] = useState(false);
+  const isFrench = i18n.language.startsWith("fr");
 
-  const closeMenu = () => setMenuOpen(false)
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
+  const changeLanguage = (language: "fr" | "en") => {
+    void i18n.changeLanguage(language);
+    closeMenu();
+  };
+
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    };
+
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   return (
     <header className="site-header">
       <div className="container flex min-h-[76px] items-center justify-between gap-6">
+
+        {/* BRAND */}
         <a
           href="#home"
           className="font-heading text-2xl font-bold tracking-tight"
           aria-label="IVOD MWAMBA - Home"
           onClick={closeMenu}
         >
-          IM
+          IM<span className="text-accent">.</span>
         </a>
 
+        {/* MAIN NAVIGATION */}
         <nav
           id="main-navigation"
-          className={`${menuOpen ? 'flex' : 'hidden'} absolute left-0 top-full z-50 w-full flex-col gap-6 border-b border-white/10 bg-[#081827] p-6 md:static md:flex md:w-auto md:flex-row md:items-center md:border-0 md:bg-transparent md:p-0`}
-          aria-label={isFrench ? 'Navigation principale' : 'Main navigation'}
+          className={`
+            ${menuOpen ? "flex" : "hidden"}
+            absolute left-0 top-full z-50 w-full flex-col gap-5
+            border-b border-white/10 bg-[#0B1422] p-6 shadow-xl
+            md:static md:flex md:w-auto md:flex-row md:items-center
+            md:gap-5 md:border-0 md:bg-transparent md:p-0 md:shadow-none
+          `}
+          aria-label={
+            isFrench ? "Navigation principale" : "Main navigation"
+          }
         >
           {navigation.map((item) => (
             <a
               key={item.label}
               href={item.href}
               onClick={closeMenu}
-              className="flex items-center gap-2 text-sm text-muted transition hover:text-accent"
+              className="flex items-center text-sm text-muted transition-colors duration-300 hover:text-accent"
             >
-              <Icon name={item.icon} size={16} />
               {t(`navigation.${item.label}`)}
             </a>
           ))}
         </nav>
 
+        {/* RIGHT ACTIONS */}
         <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2 font-mono text-xs font-semibold">
+
+          {/* LANGUAGE SWITCHER */}
+          <div
+            className="flex items-center gap-2 font-mono text-xs font-semibold"
+            aria-label={isFrench ? "Choisir la langue" : "Select language"}
+          >
             <button
               type="button"
-              onClick={() => changeLanguage('fr')}
-              className={isFrench ? 'text-accent' : 'text-muted'}
+              onClick={() => changeLanguage("fr")}
+              className={`transition-colors duration-300 ${
+                isFrench ? "text-accent" : "text-muted hover:text-white"
+              }`}
               aria-label="Français"
               aria-pressed={isFrench}
             >
@@ -69,8 +106,10 @@ function Header() {
 
             <button
               type="button"
-              onClick={() => changeLanguage('en')}
-              className={!isFrench ? 'text-accent' : 'text-muted'}
+              onClick={() => changeLanguage("en")}
+              className={`transition-colors duration-300 ${
+                !isFrench ? "text-accent" : "text-muted hover:text-white"
+              }`}
               aria-label="English"
               aria-pressed={!isFrench}
             >
@@ -78,29 +117,44 @@ function Header() {
             </button>
           </div>
 
-          <a href="#contact" className="btn btn-primary hidden md:inline-flex">
-            {t('navigation.talk')}
+          {/* DESKTOP CTA */}
+          <a
+            href="#contact"
+            className="btn btn-primary hidden md:inline-flex"
+          >
+            {t("navigation.talk")}
             <Icon name="external" size={16} />
           </a>
 
+          {/* MOBILE MENU BUTTON */}
           <button
             type="button"
             onClick={() => setMenuOpen((previous) => !previous)}
-            className="flex size-10 items-center justify-center rounded border border-white/10 text-white transition hover:border-accent hover:text-accent md:hidden"
+            className="
+              flex size-10 items-center justify-center
+              rounded border border-white/10 text-white
+              transition-colors duration-300
+              hover:border-accent hover:text-accent
+              md:hidden
+            "
             aria-label={
               menuOpen
-                ? (isFrench ? 'Fermer le menu' : 'Close menu')
-                : (isFrench ? 'Ouvrir le menu' : 'Open menu')
+                ? isFrench
+                  ? "Fermer le menu"
+                  : "Close menu"
+                : isFrench
+                  ? "Ouvrir le menu"
+                  : "Open menu"
             }
             aria-expanded={menuOpen}
             aria-controls="main-navigation"
           >
-            <Icon name={menuOpen ? 'close' : 'menu'} size={22} />
+            <Icon name={menuOpen ? "close" : "menu"} size={22} />
           </button>
         </div>
       </div>
     </header>
-  )
+  );
 }
 
-export default Header
+export default Header;

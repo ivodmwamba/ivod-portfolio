@@ -1,20 +1,30 @@
 
+/* ==========================================
+   IVOD MWAMBA — PREMIUM DESIGN SYSTEM
+========================================== */
+
+/* GOOGLE FONTS */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
 @import "tailwindcss";
 
-/* ========================================
-   IVOD MWAMBA — PREMIUM DESIGN SYSTEM
-======================================== */
+/* TAILWIND CSS 4 — DARK MODE */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================
+   DESIGN TOKENS
+========================================== */
 
 :root {
   font-family: "Inter", sans-serif;
-  color: #ffffff;
-  background: #081827;
-
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
+  color-scheme: dark;
+
+  /* BRAND COLORS */
   --color-navy: #081827;
   --color-cyan: #20c5c8;
   --color-white: #ffffff;
@@ -22,19 +32,78 @@
   --color-midnight: #111f30;
   --color-ice: #eaf2f7;
 
+  /* FONTS */
   --font-heading: "Space Grotesk", sans-serif;
   --font-body: "Inter", sans-serif;
   --font-code: "JetBrains Mono", monospace;
 
+  /* LAYOUT */
   --container-width: 1200px;
   --section-spacing: 120px;
 
-  --border-color: rgba(168, 183, 199, 0.15);
+  /* DARK THEME */
+  --background: #081827;
+  --foreground: #ffffff;
+
   --surface: rgba(255, 255, 255, 0.035);
   --surface-hover: rgba(32, 197, 200, 0.07);
+
+  --border-color: rgba(168, 183, 199, 0.15);
+
+  --card: #111f30;
+  --secondary: #111f30;
+  --muted: #a8b7c7;
+  --primary: #20c5c8;
+  --primary-foreground: #081827;
 }
 
-/* RESET */
+/* ==========================================
+   LIGHT THEME
+========================================== */
+
+html:not(.dark) {
+  color-scheme: light;
+
+  --background: #f5f8fc;
+  --foreground: #102235;
+
+  --surface: rgba(16, 34, 53, 0.035);
+  --surface-hover: rgba(32, 197, 200, 0.09);
+
+  --border-color: rgba(16, 34, 53, 0.13);
+
+  --card: #ffffff;
+  --secondary: #eaf0f6;
+  --muted: #526579;
+  --primary: #078f9b;
+  --primary-foreground: #ffffff;
+}
+
+/* ==========================================
+   TAILWIND THEME MAPPING
+========================================== */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-secondary: var(--secondary);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-muted: var(--muted);
+  --color-border: var(--border-color);
+
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-code);
+}
+
+/* ==========================================
+   RESET
+========================================== */
 
 * {
   box-sizing: border-box;
@@ -51,29 +120,59 @@ body {
   min-width: 320px;
   min-height: 100vh;
   overflow-x: hidden;
+
   font-family: var(--font-body);
-  background: var(--color-navy);
-  color: var(--color-white);
+  background: var(--background);
+  color: var(--foreground);
+
   line-height: 1.7;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
+
   background:
-    radial-gradient(circle at 85% 12%, rgba(32, 197, 200, 0.09), transparent 28%),
-    radial-gradient(circle at 5% 55%, rgba(32, 197, 200, 0.045), transparent 30%);
+    radial-gradient(
+      circle at 85% 12%,
+      rgba(32, 197, 200, 0.09),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 5% 55%,
+      rgba(32, 197, 200, 0.045),
+      transparent 30%
+    );
 }
+
+html:not(.dark) body::before {
+  background:
+    radial-gradient(
+      circle at 85% 12%,
+      rgba(32, 150, 180, 0.07),
+      transparent 28%
+    );
+}
+
+/* ==========================================
+   SELECTION
+========================================== */
 
 ::selection {
   background: var(--color-cyan);
   color: var(--color-navy);
 }
 
-/* TYPOGRAPHY */
+/* ==========================================
+   TYPOGRAPHY
+========================================== */
 
 h1,
 h2,
@@ -88,14 +187,25 @@ h4 {
   font-family: var(--font-heading);
 }
 
+.font-code {
+  font-family: var(--font-code);
+}
+
 p {
   color: var(--color-silver);
+}
+
+html:not(.dark) p {
+  color: #526579;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-  transition: color 0.25s ease, opacity 0.25s ease;
+
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease;
 }
 
 button,
@@ -114,7 +224,9 @@ svg {
   max-width: 100%;
 }
 
-/* ACCESSIBILITY */
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
 
 button:focus-visible,
 a:focus-visible,
@@ -124,7 +236,9 @@ textarea:focus-visible {
   outline-offset: 4px;
 }
 
-/* LAYOUT */
+/* ==========================================
+   LAYOUT
+========================================== */
 
 .container {
   width: min(100% - 48px, var(--container-width));
@@ -136,13 +250,17 @@ section {
   padding-block: var(--section-spacing);
 }
 
-/* SECTION TITLES */
+/* ==========================================
+   SECTION TITLES
+========================================== */
 
 .section-label {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+
   margin-bottom: 24px;
+
   color: var(--color-cyan);
   font-family: var(--font-code);
   font-size: 0.75rem;
@@ -160,26 +278,34 @@ section {
 .section-title {
   max-width: 760px;
   margin-bottom: 28px;
+
   font-size: clamp(2.2rem, 5vw, 4rem);
   font-weight: 700;
 }
 
-/* BUTTONS */
+/* ==========================================
+   BUTTONS
+========================================== */
 
 .btn {
   display: inline-flex;
   min-height: 52px;
+
   align-items: center;
   justify-content: center;
   gap: 12px;
+
   padding: 0 24px;
+
   border: 1px solid transparent;
   border-radius: 4px;
+
   font-size: 0.9rem;
   font-weight: 600;
+
   transition:
     transform 0.25s ease,
-    background 0.25s ease,
+    background-color 0.25s ease,
     border-color 0.25s ease;
 }
 
@@ -198,7 +324,7 @@ section {
 
 .btn-outline {
   border-color: var(--border-color);
-  color: var(--color-white);
+  color: var(--foreground);
 }
 
 .btn-outline:hover {
@@ -206,18 +332,23 @@ section {
   color: var(--color-cyan);
 }
 
-/* CARDS */
+/* ==========================================
+   CARDS
+========================================== */
 
 .card {
   height: 100%;
   padding: 30px;
+
   border: 1px solid var(--border-color);
   border-radius: 8px;
+
   background: var(--surface);
+
   transition:
     transform 0.3s ease,
     border-color 0.3s ease,
-    background 0.3s ease;
+    background-color 0.3s ease;
 }
 
 .card:hover {
@@ -226,24 +357,37 @@ section {
   background: var(--surface-hover);
 }
 
-/* HEADER */
+/* ==========================================
+   HEADER
+========================================== */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
+
   border-bottom: 1px solid var(--border-color);
-  background: rgba(8, 24, 39, 0.88);
+
+  background: color-mix(
+    in srgb,
+    var(--background) 88%,
+    transparent
+  );
+
   backdrop-filter: blur(18px);
 }
 
-/* HERO */
+/* ==========================================
+   HERO
+========================================== */
 
 .hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+
   min-height: min(850px, 90vh);
+
   display: flex;
   align-items: center;
 }
@@ -255,6 +399,7 @@ section {
 
 .hero-title {
   max-width: 900px;
+
   font-size: clamp(3.2rem, 9vw, 7.5rem);
   font-weight: 700;
   line-height: 0.98;
@@ -268,16 +413,22 @@ section {
   color: var(--color-silver);
 }
 
-/* HERO WAVES */
+/* ==========================================
+   HERO WAVES
+========================================== */
 
 .wave-background {
   position: absolute;
   inset: auto 0 0;
+
   z-index: 0;
+
   width: 100%;
   height: 360px;
+
   pointer-events: none;
   opacity: 0.65;
+
   animation: wave-float 14s ease-in-out infinite alternate;
 }
 
@@ -291,7 +442,82 @@ section {
   }
 }
 
-/* FOOTER */
+/* ==========================================
+   STAR BACKGROUND
+========================================== */
+
+.star {
+  position: absolute;
+
+  border-radius: 50%;
+  background: white;
+
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+
+  animation: pulse-subtle ease-in-out infinite;
+
+  will-change: opacity, transform;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+/* ==========================================
+   METEORS
+========================================== */
+
+.meteor {
+  position: absolute;
+
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.95)
+  );
+
+  box-shadow: 0 0 12px rgba(147, 197, 253, 0.7);
+
+  transform: rotate(-45deg);
+  animation: meteor-fall linear infinite;
+
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+@keyframes meteor-fall {
+  0% {
+    transform: translate(0, 0) rotate(-45deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-500px, 500px) rotate(-45deg);
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
 
 .divider {
   width: 100%;
@@ -305,7 +531,9 @@ footer {
   color: var(--color-silver);
 }
 
-/* RESPONSIVE */
+/* ==========================================
+   RESPONSIVE
+========================================== */
 
 @media (max-width: 768px) {
   :root {
@@ -343,7 +571,9 @@ footer {
   }
 }
 
-/* REDUCED MOTION */
+/* ==========================================
+   REDUCED MOTION
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
   *,

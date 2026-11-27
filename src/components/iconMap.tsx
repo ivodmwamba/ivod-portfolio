@@ -5,7 +5,7 @@ import {
   Code2,
   FolderCode,
   BriefcaseBusiness,
-  GraduationCap,
+  Cpu,
   Award,
   Lightbulb,
   Trophy,
@@ -19,7 +19,7 @@ import {
   ArrowUpRight,
   ArrowUp,
   Phone,
-} from 'lucide-react'
+} from "lucide-react";
 
 export const icons = {
   home: House,
@@ -27,7 +27,7 @@ export const icons = {
   expertise: Code2,
   projects: FolderCode,
   experience: BriefcaseBusiness,
-  education: GraduationCap,
+  technologies: Cpu,
   certifications: Award,
   innovation: Lightbulb,
   achievements: Trophy,
@@ -41,6 +41,6 @@ export const icons = {
   external: ArrowUpRight,
   top: ArrowUp,
   phone: Phone,
-}
+} as const;
 
-export type IconName = keyof typeof icons
+export type IconName = keyof typeof icons;

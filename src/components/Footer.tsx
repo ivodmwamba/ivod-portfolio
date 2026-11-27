@@ -1,112 +1,133 @@
 
-import { useTranslation } from 'react-i18next'
-import { Icon } from './Icon'
+import { useTranslation } from "react-i18next";
+import {
+  ArrowUpRight,
+  ArrowUp,
+  Mail,
+  Code,
+} from "lucide-react";
 
-const footerNavigation = [
-  { label: 'about', href: '#about' },
-  { label: 'expertise', href: '#expertise' },
-  { label: 'projects', href: '#projects' },
-  { label: 'contact', href: '#contact' },
-] as const
+const CURRENT_YEAR = new Date().getFullYear();
 
-function Footer() {
-  const { t, i18n } = useTranslation()
-  const isFrench = i18n.language.startsWith('fr')
+const footerLinks = [
+  { name: "Home", fr: "Accueil", href: "#home" },
+  { name: "About", fr: "À propos", href: "#about" },
+  { name: "Expertise", fr: "Expertise", href: "#expertise" },
+  { name: "Projects", fr: "Projets", href: "#projects" },
+  { name: "Experience", fr: "Expérience", href: "#experience" },
+  { name: "Technologies", fr: "Technologies", href: "#technologies" },
+  { name: "Contact", fr: "Contact", href: "#contact" },
+];
+
+const Footer = () => {
+  const { i18n } = useTranslation();
+
+  const currentLanguage =
+    i18n.resolvedLanguage ?? i18n.language;
+
+  const isFrench = currentLanguage.startsWith("fr");
+
+  const content = {
+    tagline: isFrench
+      ? "INGÉNIERIE LOGICIELLE · INNOVATION · INCLUSION"
+      : "SOFTWARE ENGINEERING · INNOVATION · INCLUSION",
+
+    description: isFrench
+      ? "Je m'intéresse à la conception de solutions numériques modernes, accessibles et utiles, en mettant la technologie au service des personnes."
+      : "I am passionate about creating modern, accessible and meaningful digital solutions, putting technology at the service of people.",
+
+    navigation: isFrench
+      ? "Navigation"
+      : "Navigation",
+
+    connect: isFrench
+      ? "Restons en contact"
+      : "Let's Connect",
+
+    connectDescription: isFrench
+      ? "Une idée, une collaboration ou une opportunité ? Prenons contact."
+      : "Have an idea, collaboration or opportunity? Let's get in touch.",
+
+    email: isFrench
+      ? "M'envoyer un e-mail"
+      : "Send me an email",
+
+    rights: isFrench
+      ? "Tous droits réservés."
+      : "All rights reserved.",
+
+    backToTop: isFrench
+      ? "Retour en haut"
+      : "Back to top",
+  };
 
   return (
-    <footer className="site-footer border-t border-white/10 bg-[#061421]">
+    <footer className="site-footer">
       <div className="container">
-        {/* MAIN FOOTER */}
         <div className="footer-main">
           {/* BRAND */}
           <div className="footer-brand">
-            <a
-              href="#home"
-              className="footer-logo inline-flex items-center font-heading font-bold tracking-tight"
-              aria-label="Ivod Mwamba - Accueil"
-            >
-              IM<span className="text-[#20C5C8]">.</span>
+            <a href="#home" className="footer-logo">
+              <Code
+                size={28}
+                className="mr-2 inline-block text-primary"
+              />
+              IVOD<span>.</span>
             </a>
 
             <p className="footer-tagline">
-              ENGINEERING IDEAS. DESIGNING THE FUTURE.
+              {content.tagline}
             </p>
 
             <p className="footer-description">
-              {isFrench
-                ? 'Technologie, ingénierie et innovation inclusive. Je conçois des expériences numériques utiles, accessibles et tournées vers l’avenir.'
-                : 'Technology, engineering and inclusive innovation. I build useful, accessible and future-focused digital experiences.'}
+              {content.description}
             </p>
           </div>
 
           {/* NAVIGATION */}
           <div className="footer-navigation">
-            <h3>
-              {isFrench ? 'Explorer' : 'Explore'}
-            </h3>
+            <h3>{content.navigation}</h3>
 
-            <nav
-              aria-label={
-                isFrench
-                  ? 'Navigation de pied de page'
-                  : 'Footer navigation'
-              }
-              className="mt-5 flex flex-col gap-3"
-            >
-              {footerNavigation.map((item) => (
-                <a
-                  href={item.href}
-                  key={item.label}
-                  className="group inline-flex items-center gap-2 transition-colors hover:text-[#20C5C8]"
-                >
-                  {t(`navigation.${item.label}`)}
-
-                  <Icon name="external" size={13} />
+            <nav aria-label={content.navigation}>
+              {footerLinks.map((link) => (
+                <a key={link.href} href={link.href}>
+                  <ArrowUpRight
+                    size={15}
+                    aria-hidden="true"
+                  />
+                  {isFrench ? link.fr : link.name}
                 </a>
               ))}
             </nav>
           </div>
 
-          {/* EXPERTISE */}
+          {/* CONTACT */}
           <div className="footer-social">
-            <h3>
-              {isFrench ? 'Domaines' : 'Focus areas'}
-            </h3>
+            <h3>{content.connect}</h3>
 
-            <ul className="mt-5 space-y-3">
-              <li>
-                {isFrench ? 'Développement logiciel' : 'Software development'}
-              </li>
+            <p>{content.connectDescription}</p>
 
-              <li>
-                {isFrench ? 'Développement front-end' : 'Front-end development'}
-              </li>
-
-              <li>
-                {isFrench ? 'Design UI/UX inclusif' : 'Inclusive UI/UX design'}
-              </li>
-
-              <li>
-                {isFrench ? 'Technologies accessibles' : 'Accessible technologies'}
-              </li>
-            </ul>
+            <a href="mailto:phillipngilibuma@gmail.com">
+              <Mail size={17} aria-hidden="true" />
+              {content.email}
+            </a>
           </div>
         </div>
 
-        {/* FOOTER BOTTOM */}
-        <div className="footer-bottom flex flex-col gap-4 border-t border-white/10 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs leading-6 text-[#A8B7C7]">
-            © 2026 IVOD MWAMBA.{' '}
-            {t('footer.rights')}
+        {/* BOTTOM BAR */}
+        <div className="footer-bottom">
+          <p>
+            © {CURRENT_YEAR} Ivod Mwamba. {content.rights}
           </p>
 
-          <p className="font-mono text-[10px] tracking-[0.18em] text-[#20C5C8]">
-            DESIGNED & BUILT WITH PURPOSE.
-          </p>
+          <a href="#home" className="footer-back-top">
+            {content.backToTop}
+            <ArrowUp size={17} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </footer>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;
